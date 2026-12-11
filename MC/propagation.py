@@ -48,5 +48,5 @@ def propagate(
             raise ValueError("Not supportede distribution-type")
         
         data.append(values)
-    results= func(*data)
+    results= np.array([func(*sample) for sample in zip(*data)])
     return results
