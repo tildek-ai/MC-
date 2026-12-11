@@ -9,23 +9,23 @@ def propagate(
     inputs: list[tuple],
     func: Callable,
     n_samples: int)-> np.ndarray:
-    """ 
-    A function which takes a distrubution type and generates a mc-simulation and the applies the data to the simulation
+    """A function which takes a distrubution type and generates a mc-simulation and the applies the data to the simulation
     
     Args:
-        rng: random number generator,
-        inputs: list of different tuples, can be, all starting with the name:
-            - "constant", value
-            - "normal", mean, std
-            - "poisson", mean
-            -"empirical", value, types
-        func: function in which we choose to combine the input values
-        n_samples: number of MC samples to propagate
-    
-    Return: An arrray that contains all of the propagteded results 
-    
-    Raises: ValueError: if an unsupported distrubution is used
-    
+            rng: random number generator,
+            inputs: list of different tuples, can be, all starting with the name:
+                - "constant", value
+                - "normal", mean, std
+                - "poisson", mean
+                - "empirical", value, types
+            func: function in which we choose to combine the input values
+            n_samples: number of MC samples to propagate
+
+    Return: 
+        An arrray that contains all of the propagteded results 
+
+    Raises: 
+        ValueError: if an unsupported distrubution is used
     """ 
     data=[]
     
