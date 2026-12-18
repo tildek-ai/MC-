@@ -32,34 +32,7 @@ def propagate(
     data=[]
     
     for n_input in inputs:
-        distrubution= n_input[0]
-        
-        if distrubution == "constant":
-            values=np.full(n_samples,n_input[1]) 
-        
-        elif distrubution == "normal":
-            values=rng.normal(loc=n_input[1],scale=n_input[2],size=n_samples)      
-            
-        elif distrubution == "poisson":
-            values= rng.poisson(lam=n_input[1],size=n_samples)
-        
-        elif distrubution == "empirical":
-            values = rng.choice(n_input[1],size=n_samples)
-        
-        
-        elif distrubution == "uniform": #added for task 9
-            low=n_input[1]
-            high=n_input[2]
-            
-            if low > high:
-                raise ValueError ("Uniform distrubution requires that low<high")
-            
-            else:
-                values = rng.uniform(low,high, size=n_samples)
-            
-        else: 
-            raise ValueError("Not supportede distribution-type")
-        
-        data.append(values)
+        sample = n_input.sample(rng)
+        data.append(sample)  
     results= np.array([func(*sample) for sample in zip(*data)])
     return results
