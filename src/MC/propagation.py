@@ -6,7 +6,7 @@ from collections.abc import Callable
 # or "empirical" and then generate the data randomly corresponding to the distrubution
 def propagate(
     rng: np.random.Generator,
-    inputs: list[tuple],
+    inputs: list[RandomInput],
     func: Callable,
     n_samples: int)-> np.ndarray:
     """A function which takes a distrubution type and generates a mc-simulation and the applies the data to the simulation
@@ -29,10 +29,11 @@ def propagate(
         ValueError: if an unsupported distrubution is used
         ValueError: if the low boundary is bigger than the high boundary in uniform distribution
     """ 
-    data=[]
-    
-    for n_input in inputs:
-        sample = n_input.sample(rng)
-        data.append(sample)  
-    results= np.array([func(*sample) for sample in zip(*data)])
+    results=[]
+    for i in range(n_samples):
+        data=[]
+        for n_input in inputs:
+            sample = n_input.sample(rng)
+            data.append(sample) 
+        results.append(func(*data))
     return results
