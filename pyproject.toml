@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "MC" 
+version = "0.1.0" 
+description = "DATF - Monte Carlo (MC) propagation package"
+requires-python = ">=3.10"
+
+authors = [
+    { name = "Tilde Kaarslev", email = "tilde.kaarslev@nbi.ku.dk" },
+]
